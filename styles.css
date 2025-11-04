@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.control-buttons button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.control-buttons button:hover {
+    background: #45a049;
+}
+
+#refreshData {
+    background: #2196F3;
+}
+
+#refreshData:hover {
+    background: #1976D2;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-controls label {
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+
+#continentFilter {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+#continentFilter:hover {
+    border-color: #4CAF50;
+}
+
+#continentFilter:focus {
+    outline: none;
+    border-color: #2196F3;
+    box-shadow: 0 0 5px rgba(33, 150, 243, 0.3);
+}
+
+#filterStats {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.legend-circle {
+    border-radius: 50%;
+    background: #FF6B6B;
+    opacity: 0.8;
+}
+
+.legend-circle.small {
+    width: 12px;
+    height: 12px;
+}
+
+.legend-circle.medium {
+    width: 18px;
+    height: 18px;
+}
+
+.legend-circle.large {
+    width: 24px;
+    height: 24px;
+}
+
+#map-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    position: relative;
+}
+
+#world-map {
+    width: 100%;
+    height: 600px;
+    cursor: grab;
+}
+
+#world-map:active {
+    cursor: grabbing;
+}
+
+.country {
+    fill: #e8f4f8;
+    stroke: #b8d4da;
+    stroke-width: 0.5px;
+    transition: fill 0.3s ease;
+}
+
+.country:hover {
+    fill: #d1e7dd;
+    stroke: #4CAF50;
+    stroke-width: 1px;
+}
+
+.company-cluster {
+    fill: #FF6B6B;
+    stroke: #fff;
+    stroke-width: 2px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.company-cluster:hover {
+    opacity: 1;
+    stroke-width: 3px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    max-width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+.tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+}
+
+.tooltip h3 {
+    margin-bottom: 8px;
+    color: #FFD700;
+    font-size: 16px;
+}
+
+.tooltip .company-list {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.tooltip .company-item {
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.tooltip .company-item:last-child {
+    border-bottom: none;
+}
+
+.tooltip .company-count {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .control-buttons {
+        justify-content: center;
+    }
+    
+    .filter-controls {
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    
+    .filter-controls label {
+        margin-bottom: 5px;
+    }
+    
+    #continentFilter {
+        width: 200px;
+    }
+    
+    .legend {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    #world-map {
+        height: 400px;
+    }
+}

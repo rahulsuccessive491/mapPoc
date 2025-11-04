@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winkel Tripel World Map - Company Clusters</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Global Company Distribution</h1>
+            <p>Interactive world map showing companies clustered by country using Winkel Tripel projection</p>
+        </header>
+        
+        <div class="controls">
+            <div class="control-buttons">
+                <button id="resetZoom">Reset Zoom</button>
+                <button id="refreshData">🔄 Refresh Data</button>
+                <button id="zoomIn">+</button>
+                <button id="zoomOut">-</button>
+            </div>
+            
+            <div class="filter-controls">
+                <label for="countryFilter">Country:</label>
+                <select id="countryFilter"></select>
+                <label for="universityFilter">University:</label>
+                <select id="universityFilter"></select>
+                <label for="departmentFilter">Department:</label>
+                <select id="departmentFilter"></select>
+                <span id="filterStats"></span>
+            </div>
+            
+            <!-- <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-circle small"></div>
+                    <span>1-5 companies</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-circle medium"></div>
+                    <span>6-20 companies</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-circle large"></div>
+                    <span>21+ companies</span>
+                </div>
+            </div> -->
+        </div>
+        
+        <div id="map-container">
+            <svg id="world-map"></svg>
+        </div>
+        
+        <div id="tooltip" class="tooltip"></div>
+    </div>
+
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- D3 TopoJSON -->
+    <script src="https://unpkg.com/topojson-client@3"></script>
+    <script src="https://d3js.org/d3-geo-projection.v4.min.js"></script>
+    <script src="data.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>
